@@ -64,93 +64,14 @@ session.py , util.py, test_util__client.py 세 개 파일에 걸쳐서 변경이
 - 다음 프롬프트 입력
 "Readme의 마지막 라인에 'last line!!'을 추가하고, 실행을 위해 필요한 package를 설치하고, 실행해줘. 나는 윈도우 Power Shell을 사용중이야."
 
-
-
-
-
-
-
-
-----
-- 빈 디렉토리를 연후 다음 프롬프트 입력
-["https://github.com/bokeh/bokeh](https://github.com/bokeh/bokeh) repo를 clone해줘"
-
-----
-
-- [patch-diff.githubusercontent.com/raw/bokeh/bokeh/pull/14430.diff](https://patch-diff.githubusercontent.com/raw/bokeh/bokeh/pull/14430.diff) 파일 다운로드 받아 bokeh에 역 패치 적용
-- (bokeh 디렉토리 내에서)patch -R -p1 < ../14430.diff 수행
-```
-git init
-git add .
-git add .gitignore
-git commit -m 'initial commit'
-patch -p1 < ../14430.diff 수행
-```
-- 다음 프롬프트 입력
-  - "현재 디렉토리에 변경된 내용을 반영할 적절한 commit message를 적어서 commit을 생성해줘"
-- 응답: 다음 정도의 내용이 적절히 들어가면 OK
-  - 안정성을 향상 / Null 체크를 추가
-  - DocumentOptions 타입을 추가
-  - 테스트 케이스 추가
-
-
-----
+## Context 분석
 - bokeh project 로딩 (indexing 설정 on)
 - Context 에 /src/bokeh/themes 폴더를 지정하고  다음 프롬프트 입력
 "What is the background fill color of plot using dark_minimal template?"
 - 응답: 아래 정답을 말하면 OK
   - 정답은 #20262B 임
 
-----
-- 위의 테스트를 Indexing off 하고 수행
-
----
-- Cursor Settings → Rules → User Rules 에 파이썬 리뷰 규칙 내용 작성 후, Add new rule (my-custom-rule.mdc) 으로 아래 내용 추가
-- 챗창에서 Ask 및 파일 (/src/bokeh/server.py)  및 cursor rule (my-custom-rule.mdc) 추가
-"review it please" 
-- rule을 언급하면서 코드 리뷰 및 예외 처리 등을 추가하라고 제안하는지 확인
-- my-custom-rule.mdc
-```
-# Your rule content
-- Python 코드 스타일은 PEP8을 준수하세요. 코드를 리뷰할 때 PEP8 위반 사항(들여쓰기, 라인 길이 등)을 지적하세요.
-- 모든 함수와 클래스에는 docstring을 한글로 포함하고, 함수 정의에는 가능한 한 타입 힌트를 사용하세요.
-- 예외 처리를 누락하지 않도록 하고, try/except 사용 시 발생 가능한 모든 예외를 적절히 처리하세요.
-```
-
-----
-MCP 구성이 잘 되는지
-
-modelcontextprotol 의 Sequential-thinking을 설치 한 뒤, 녹색으로 enable이 되는지 확인
-
-- 절차:
-
-- 최신 [npm을 윈도우 등에 설치](https://hbase.tistory.com/335)한다 (node -v, npm -v 명령어 동작 확인)
-- cursor settings → MCP 에 add new global MCP server (mcp.json 이 열림) 한 후 아래 내용 입력
-```
-{
-  "mcpServers": {
-    "sequential-thinking": {
-      "command": "cmd /c npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-sequential-thinking"
-      ]
-    }
-  }
-}
-```
-- Enabled 나 refresh 버튼을 눌렀을 때, 아래 처럼 초록 버튼 상태를 확인
-
-----
-Use the thinking tool first, give me steps for how I can test the supabase login functionality
-
----
-- bokeh project 로딩 (indexing 설정 on)
-- 파일 (/src/bokeh/server/server.py) 을 Cursor에서 연 상태에서 프롬프트 입력
-"BaseServer 클래스의 start 메소드에 대해 pytest로 테스트 케이스 만들어줘"
-
-
-----
+## 기본 기능 문제들
 ---
 - bokeh project 로딩 (indexing 설정 on)
 - @/src/bokeh/server/server.py
@@ -164,17 +85,7 @@ Use the thinking tool first, give me steps for how I can test the supabase login
 ---
 - bokeh project 로딩 (indexing 설정 on)
 - @/src/bokeh/server/server.py
-"모든 파일에 대해서 잠재적인 문제점들을 찾아줘"
-
----
-- bokeh project 로딩 (indexing 설정 on)
-- @/src/bokeh/server/server.py
 "BaseServer 클래스의 start 메소드에 대해 comments를 추가해줘"
-
----
-- bokeh project 로딩 (indexing 설정 on)
-- @/src/bokeh/server/server.py
-"주요 함수들에 대해서 Comments 달아줘"
 
 
 ---
@@ -184,21 +95,8 @@ Use the thinking tool first, give me steps for how I can test the supabase login
 
 ---
 - bokeh project 로딩 (indexing 설정 on)
-- @/src/bokeh/server/server.py력
-"주요 함수들에 대해서 docstring 작성해줘"
-
-
-
----
-- bokeh project 로딩 (indexing 설정 on)
 - @/src/bokeh/layouts.py
 "gridplot 함수에 대해 설명해줘"
-
----
-- bokeh project 로딩 (indexing 설정 on)
-- @/src/bokeh/server/server.py
-"주요 함수들에 대해 전체적으로 설명해줘"
-
 
 ---
 - bokeh project 로딩 (indexing 설정 on)
@@ -208,29 +106,12 @@ Use the thinking tool first, give me steps for how I can test the supabase login
 ---
 - bokeh project 로딩 (indexing 설정 on)
 - @/src/bokeh/server/server.py
-"주요 smell을 찾아서 refactoring 해줘"
-
-
----
-- bokeh project 로딩 (indexing 설정 on)
-- @/src/bokeh/server/server.py
 "BaseServer 클래스의 run_until_shutdown 메소드를 자바로 변환해줘"
 
 ---
 - bokeh project 로딩 (indexing 설정 on)
 - @/src/bokeh/server/server.py
-"주요 함수들에 대해서 자바로 변환해줘"
-
----
-- bokeh project 로딩 (indexing 설정 on)
-- @/src/bokeh/server/server.py
 "여러개의 graph를 한번에 grid로 그리려면 어떻게 해야할까?"
-
----
-- bokeh project 로딩 (indexing 설정 on)
-- @/src/bokeh/server/server.py
-"여기 폴더에 있는 코드를 참고해서, 3차원 그래프를 그리려면 어떤 파일들을 수정해야 할까?"
-
 
 ---
 - bokeh project 로딩 (indexing 설정 on)
