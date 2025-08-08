@@ -76,8 +76,7 @@ session.py , util.py, test_util__client.py 세 개 파일에 걸쳐서 변경이
 ## 기본 기능 문제들
 ---
 - bokeh project 로딩 (indexing 설정 on)
-- @/src/bokeh/server/server.py
-"주요 함수들에 대해서 pytest로 테스트 케이스를 만들어줘"
+- @/src/bokeh/server/server.py BaseServer 클래스의 start 메소드에 대해 pytest로 테스트 케이스 만들어줘
 
 ---
 - bokeh project 로딩 (indexing 설정 on)
