@@ -65,11 +65,13 @@ session.py , util.py, test_util__client.py 세 개 파일에 걸쳐서 변경이
 "Readme의 마지막 라인에 'last line!!'을 추가하고, 실행을 위해 필요한 package를 설치하고, 실행해줘. 나는 윈도우 Power Shell을 사용중이야."
 
 ## Context 분석
-- bokeh project 로딩 (indexing 설정 on)
-- Context 에 /src/bokeh/themes 폴더를 지정하고  다음 프롬프트 입력
-"What is the background fill color of plot using dark_minimal template?"
-- 응답: 아래 정답을 말하면 OK
-  - 정답은 #20262B 임
+---
+"@https://langfuse.com/docs/sdk/python/example 참고해서 예제 프로그램 작성해줘"
+
+---
+(여기에 추가 예정)
+@Terminal 오류에 대해서 설명해 줘
+
 
 ## 기본 기능 문제들
 ---
