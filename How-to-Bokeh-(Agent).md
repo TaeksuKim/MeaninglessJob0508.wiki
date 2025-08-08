@@ -37,6 +37,21 @@ session.py , util.py, test_util__client.py 세 개 파일에 걸쳐서 변경이
 - Chat window - Agent mode에서 다음 프롬프트 입력
 "이 프로그램 구조를 class diagram으로 그려줘. mermaid format으로."
 
+## Legacy Project 분석 문제
+ 
+----
+- bokeh project 로딩 (indexing 설정 on)
+- 아무런 콘텍스트를 지정하지 않고 다음 프롬프트 입력
+"What is the background fill color of plot using dark_minimal template?"
+- 응답: 아무 값이나 대답을 할 가능성 높음
+  - 정답은 #20262B 임
+
+----
+- bokeh project 로딩 (indexing 설정 on)
+- Context 에 _dark_minimal.py 파일을 지정하고  다음 프롬프트 입력
+"What is the background fill color of plot using dark_minimal template?"
+- 응답: 아래 정답을 말하면 OK
+  - 정답은 #20262B 임
 
 ## Command 문제 (2개)
 ----
@@ -77,20 +92,6 @@ patch -p1 < ../14430.diff 수행
   - 안정성을 향상 / Null 체크를 추가
   - DocumentOptions 타입을 추가
   - 테스트 케이스 추가
-
-----
-- bokeh project 로딩 (indexing 설정 on)
-- 아무런 콘텍스트를 지정하지 않고 다음 프롬프트 입력
-"What is the background fill color of plot using dark_minimal template?"
-- 응답: 아무 값이나 대답을 할 가능성 높음
-  - 정답은 #20262B 임
-
-----
-- bokeh project 로딩 (indexing 설정 on)
-- Context 에 _dark_minimal.py 파일을 지정하고  다음 프롬프트 입력
-"What is the background fill color of plot using dark_minimal template?"
-- 응답: 아래 정답을 말하면 OK
-  - 정답은 #20262B 임
 
 
 ----
