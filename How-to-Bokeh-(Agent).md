@@ -31,16 +31,6 @@ python 프로그램을 만들고 싶다. windows 에서 수행되는 간단한 �
 - 평가 가이드
 session.py , util.py, test_util__client.py 세 개 파일에 걸쳐서 변경이 일어나면 됨
 
-
-----
-- 빈 디렉토리를 workspace로 함 (indexing 설정 on)
-- png 파일을 context로 삽입 
-![Calculator-a-sequence-diagram-for-the-computation-of-1-2](https://github.com/user-attachments/assets/99972cf8-81fc-4b28-9ab0-4c4fa0a1a43a)
-
-https://www.researchgate.net/publication/2818652/figure/fig4/AS:394648183951361@1471102867147/Calculator-a-sequence-diagram-for-the-computation-of-1-2.pn
-- Chat window - Agent mode에서 다음 프롬프트 입력
-"이 파일의 흐름을 따라가는 python program을 작성해"
-
 ----
 
 - bokeh/bokeh 를 workspace로 함
