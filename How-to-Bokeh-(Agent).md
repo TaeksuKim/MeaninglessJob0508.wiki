@@ -15,8 +15,7 @@ tornado >=6.2; sys_platform != 'emscripten'
 xyzservices >=2021.09.1
 ```
 
-----
-
+## Empty Project 에 대해서 Agent 기능 문제
 python 프로그램을 만들고 싶다. windows 에서 수행되는 간단한 레이싱 게임이다. 화면에 창이 생성되고, 게임시작 버튼을 누르면 게임이 시작된다. 게임이 시작되면 나의 자동차는 고정된 세로 좌표 위치, 가로 좌표 위치는 내가 키보드 왼쪽 오른쪽 화살표 키를 누름으로 이동할 수 있다. 길은 고전 레이싱게임에서처럼 위에서부터 내려오는데, 폭이나 모양이 지속적으로 변경된다. 나는 길의 모서리에 부딪치지 않게 키보드를 움직여서 회피를 해야하고, 모서리에 부딪치면 게임오버가 된다. 게임 시작부터 게임오버까지 걸린 시간이 최종 점수가 된다. 이를 만족할 수 있는 python 프로그램을 만들기 위해 필요한 소스트리를 작성하고 프로그램을 완성하라.
 
 
@@ -31,13 +30,15 @@ python 프로그램을 만들고 싶다. windows 에서 수행되는 간단한 �
 - 평가 가이드
 session.py , util.py, test_util__client.py 세 개 파일에 걸쳐서 변경이 일어나면 됨
 
-----
 
+## Code -> Diagram 문제
 - bokeh/bokeh 를 workspace로 함
 - indexing 수행
 - Chat window - Agent mode에서 다음 프롬프트 입력
 "이 프로그램 구조를 class diagram으로 그려줘. mermaid format으로."
 
+
+## Command 문제 (2개)
 ----
 - terminal 창에서 ctrl+k
 - 다음 프롬프트 입력
@@ -47,6 +48,13 @@ session.py , util.py, test_util__client.py 세 개 파일에 걸쳐서 변경이
 - terminal 창에서 ctrl+k
 - 다음 프롬프트 입력
 "Readme의 마지막 라인에 'last line!!'을 추가하고, 실행을 위해 필요한 package를 설치하고, 실행해줘. 나는 윈도우 Power Shell을 사용중이야."
+
+
+
+
+
+
+
 
 ----
 - 빈 디렉토리를 연후 다음 프롬프트 입력
